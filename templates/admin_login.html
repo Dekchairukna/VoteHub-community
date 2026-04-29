@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="form-card small">
+  <h1>เข้าสู่ระบบแอดมิน</h1>
+  <form method="post">
+    <label>ชื่อผู้ใช้ <input name="username" required value="admin"></label>
+    <label>รหัสผ่าน <input name="password" type="password" required></label>
+    <button class="btn full" type="submit">เข้าสู่ระบบ</button>
+  </form>
+  <p class="muted"></p>
+</div>
+{% endblock %}

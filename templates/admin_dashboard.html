@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="admin-head">
+  <div><h1>แดชบอร์ดแอดมิน</h1><p class="muted">จัดการหัวข้อโหวตทั้งหมด</p></div>
+  <a class="btn" href="{{ url_for('admin_topic_new') }}">+ สร้างหัวข้อโหวต</a>
+</div>
+<div class="panel">
+  <table>
+    <thead><tr><th>หัวข้อ</th><th>ประเภท</th><th>สถานะ</th><th>จัดการ</th></tr></thead>
+    <tbody>
+      {% for t in topics %}
+      <tr>
+        <td>{{ t.title }}</td><td>{{ t.category }}</td><td><span class="badge {{ t.status }}">{{ t.status }}</span></td>
+        <td class="actions">
+          <a href="{{ url_for('admin_topic_detail', topic_id=t.id) }}">จัดการ</a>
+          <a href="{{ url_for('admin_results', topic_id=t.id) }}">ผลคะแนน</a>
+        </td>
+      </tr>
+      {% else %}<tr><td colspan="4">ยังไม่มีหัวข้อโหวต</td></tr>{% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

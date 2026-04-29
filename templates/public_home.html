@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="hero">
+  <h1>ระบบโหวตออนไลน์</h1>
+  <p>ใช้ได้ทั้งโหวตคณะหมอลำ โครงการหมู่บ้าน การประกวด หรือกิจกรรมทั่วไป</p>
+</section>
+<div class="grid">
+  {% for topic in topics %}
+  <article class="card">
+    <div class="badge {{ topic.status }}">{{ topic.status }}</div>
+    <h2>{{ topic.title }}</h2>
+    <p>{{ topic.description or 'ไม่มีรายละเอียด' }}</p>
+    <p class="muted">ประเภท: {{ topic.category }}</p>
+    <a class="btn" href="{{ url_for('public_vote', slug=topic.slug) }}">เข้าโหวต</a>
+  </article>
+  {% else %}
+  <div class="empty">ยังไม่มีหัวข้อโหวต</div>
+  {% endfor %}
+</div>
+{% endblock %}

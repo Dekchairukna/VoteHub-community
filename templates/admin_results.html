@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="admin-head">
+  <div><h1>ผลคะแนน: {{ topic.title }}</h1><p class="muted">คะแนนรวมและรายชื่อผู้โหวต</p></div>
+  <a class="btn" href="{{ url_for('admin_export', topic_id=topic.id) }}">Export Excel</a>
+</div>
+<div class="panel">
+  <h2>คะแนนรวม</h2>
+  <table>
+    <thead><tr><th>อันดับ</th><th>ตัวเลือก</th><th>คะแนน</th></tr></thead>
+    <tbody>
+      {% for c, score in summary %}<tr><td>{{ loop.index }}</td><td>{{ c.name }}</td><td><strong>{{ score }}</strong></td></tr>{% endfor %}
+    </tbody>
+  </table>
+</div>
+<div class="panel">
+  <h2>รายชื่อผู้โหวต</h2>
+  <table>
+    <thead><tr><th>เวลา</th><th>ชื่อ-สกุล</th><th>หมู่ที่</th><th>บ้านเลขที่</th><th>โหวตให้</th></tr></thead>
+    <tbody>
+      {% for v in votes %}
+      <tr><td>{{ v.created_at.strftime('%Y-%m-%d %H:%M') }}</td><td>{{ v.full_name }}</td><td>{{ v.moo }}</td><td>{{ v.house_no }}</td><td>{{ v.candidate.name if v.candidate else '' }}</td></tr>
+      {% else %}<tr><td colspan="5">ยังไม่มีคะแนน</td></tr>{% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

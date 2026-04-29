@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="form-card">
+  <h1>ยืนยันการโหวต</h1>
+  <p>คุณกำลังโหวตให้: <strong>{{ candidate.name }}</strong></p>
+  <form method="post">
+    <label>ชื่อ-สกุล <input name="full_name" required placeholder="เช่น นายสมชาย ใจดี"></label>
+    <div class="two-cols">
+      <label>หมู่ที่ <input name="moo" required placeholder="เช่น 4"></label>
+      <label>บ้านเลขที่ <input name="house_no" required placeholder="เช่น 25/1"></label>
+    </div>
+    <div class="notice">ระบบจำกัด 1 บ้านเลขที่ / 1 โหวต / 1 หัวข้อโหวต</div>
+    <button class="btn full" type="submit">ยืนยันการโหวต</button>
+    <a class="btn secondary full" href="{{ url_for('public_vote', slug=topic.slug) }}">ย้อนกลับ</a>
+  </form>
+</div>
+{% endblock %}

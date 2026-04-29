@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="form-card wide">
+  <h1>เพิ่มตัวเลือกในหัวข้อโหวต</h1>
+  <p class="muted">หัวข้อ: <strong>{{ topic.title }}</strong></p>
+  <form method="post">
+    <label>ชื่อตัวเลือกโหวต <input name="name" required placeholder="เช่น ชื่อคณะหมอลำ / ชื่อโครงการ / ชื่อผู้เข้าประกวด"></label>
+    <label>รายละเอียด <textarea name="description" rows="5" placeholder="ใส่รายละเอียด เช่น ประวัติ เหตุผลที่เสนอ หรือข้อมูลประกอบ"></textarea></label>
+    <label>ลิงก์รูปภาพ (ถ้ามี) <input name="image_url" placeholder="https://..."></label>
+    <div class="two-cols">
+      <label>ชื่อผู้เพิ่มรายการ (ถ้ามี) <input name="proposer_name" placeholder="ชื่อ-สกุล"></label>
+      <label>เบอร์ติดต่อ/ไลน์ (ถ้ามี) <input name="proposer_contact" placeholder="เบอร์โทรหรือ LINE ID"></label>
+    </div>
+    <div class="notice">รายการที่เพิ่มจะเข้าไปอยู่ในหัวข้อนี้ทันที แอดมินยังสามารถแก้ไข ซ่อน หรือลบรายการได้ภายหลัง</div>
+    <button class="btn full" type="submit">เพิ่มตัวเลือกโหวต</button>
+    <a class="btn secondary full" href="{{ url_for('public_vote', slug=topic.slug) }}">กลับหน้าหัวข้อโหวต</a>
+  </form>
+</div>
+{% endblock %}

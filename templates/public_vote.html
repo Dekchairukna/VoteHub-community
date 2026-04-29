@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="topic-head">
+  <div>
+    <h1>{{ topic.title }}</h1>
+    <p>{{ topic.description }}</p>
+    <p class="muted">สถานะ: <strong>{{ 'เปิดโหวต' if topic.is_open_now else 'ยังไม่เปิด/ปิดโหวตแล้ว' }}</strong></p>
+  </div>
+  {% if topic.status != 'closed' %}
+  <div class="actions big">
+    <a class="btn secondary" href="{{ url_for('public_candidate_new', slug=topic.slug) }}">+ เพิ่มตัวเลือกโหวต</a>
+  </div>
+  {% endif %}
+</section>
+<div class="grid candidate-grid">
+  {% for c in candidates %}
+  <article class="card candidate-card">
+    {% if c.image_url %}<img src="{{ c.image_url }}" alt="{{ c.name }}" class="candidate-img">{% endif %}
+    <div class="candidate-no">หมายเลข {{ c.display_order or loop.index }}</div>
+    <h2>{{ c.name }}</h2>
+    <p>{{ c.description }}</p>
+    {% if topic.is_open_now %}
+      <a class="btn full" href="{{ url_for('public_confirm_vote', slug=topic.slug, candidate_id=c.id) }}">โหวต</a>
+    {% else %}
+      <button class="btn full disabled" disabled>ยังไม่เปิดโหวต</button>
+    {% endif %}
+  </article>
+  {% else %}
+  <div class="empty">ยังไม่มีตัวเลือกโหวต</div>
+  {% endfor %}
+</div>
+{% if results %}
+<section class="panel">
+  <h2>ผลคะแนนล่าสุด</h2>
+  <table>
+    <thead><tr><th>ตัวเลือก</th><th>คะแนน</th></tr></thead>
+    <tbody>
+      {% for c, score in results %}<tr><td>{{ c.name }}</td><td>{{ score }}</td></tr>{% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endif %}
+{% endblock %}

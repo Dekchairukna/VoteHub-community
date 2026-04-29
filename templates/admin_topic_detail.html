@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="admin-head">
+  <div><h1>{{ topic.title }}</h1><p class="muted">ลิงก์โหวต: <a href="{{ public_url }}" target="_blank">{{ public_url }}</a></p></div>
+  <div class="actions big">
+    <a class="btn secondary" href="{{ url_for('admin_topic_edit', topic_id=topic.id) }}">แก้ไขหัวข้อ</a>
+    <a class="btn" href="{{ url_for('admin_results', topic_id=topic.id) }}">ดูผลคะแนน</a>
+  </div>
+</div>
+<div class="panel qr-panel">
+  <div>
+    <h2>QR Code สำหรับโหวต</h2>
+    <p class="muted">ดาวน์โหลดหรือเปิดรูปนี้เพื่อนำไปพิมพ์/ส่งไลน์</p>
+  </div>
+  <img src="{{ url_for('admin_qr', topic_id=topic.id) }}" alt="QR Code" class="qr">
+</div>
+<div class="form-card wide">
+  <h2>เพิ่มตัวเลือกโหวต</h2>
+  <form method="post" action="{{ url_for('admin_candidate_new', topic_id=topic.id) }}">
+    <div class="two-cols">
+      <label>ชื่อตัวเลือก <input name="name" required placeholder="เช่น ระเบียบวาทะศิลป์"></label>
+      <label>ลำดับ/หมายเลข <input name="display_order" type="number" value="0"></label>
+    </div>
+    <label>รายละเอียด <textarea name="description" rows="3"></textarea></label>
+    <label>ลิงก์รูปภาพ (ถ้ามี) <input name="image_url" placeholder="https://..."></label>
+    <label>สถานะ
+      <select name="status"><option value="active">เปิดให้โหวต</option><option value="hidden">ซ่อน</option></select>
+    </label>
+    <button class="btn" type="submit">เพิ่มตัวเลือก</button>
+  </form>
+</div>
+<div class="panel">
+  <h2>ตัวเลือกโหวต</h2>
+  <table>
+    <thead><tr><th>ลำดับ</th><th>ชื่อ</th><th>สถานะ</th><th>จัดการ</th></tr></thead>
+    <tbody>
+      {% for c in candidates %}
+      <tr>
+        <td>{{ c.display_order }}</td><td>{{ c.name }}</td><td>{{ c.status }}</td>
+        <td class="actions">
+          <a href="{{ url_for('admin_candidate_edit', candidate_id=c.id) }}">แก้ไข</a>
+          <form method="post" action="{{ url_for('admin_candidate_delete', candidate_id=c.id) }}" onsubmit="return confirm('ลบตัวเลือกนี้?')"><button class="link-danger">ลบ</button></form>
+        </td>
+      </tr>
+      {% else %}<tr><td colspan="4">ยังไม่มีตัวเลือก</td></tr>{% endfor %}
+    </tbody>
+  </table>
+</div>
+<form method="post" action="{{ url_for('admin_topic_delete', topic_id=topic.id) }}" onsubmit="return confirm('ลบหัวข้อนี้พร้อมคะแนนทั้งหมด?')">
+  <button class="btn danger" type="submit">ลบหัวข้อโหวตนี้</button>
+</form>
+{% endblock %}

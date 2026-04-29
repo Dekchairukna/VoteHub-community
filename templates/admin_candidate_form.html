@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="form-card wide">
+  <h1>แก้ไขตัวเลือกโหวต</h1>
+  <form method="post">
+    <div class="two-cols">
+      <label>ชื่อตัวเลือก <input name="name" required value="{{ candidate.name }}"></label>
+      <label>ลำดับ/หมายเลข <input name="display_order" type="number" value="{{ candidate.display_order }}"></label>
+    </div>
+    <label>รายละเอียด <textarea name="description" rows="4">{{ candidate.description }}</textarea></label>
+    <label>ลิงก์รูปภาพ <input name="image_url" value="{{ candidate.image_url }}"></label>
+    <label>สถานะ
+      <select name="status">
+        <option value="active" {{ 'selected' if candidate.status=='active' else '' }}>เปิดให้โหวต</option>
+        <option value="hidden" {{ 'selected' if candidate.status=='hidden' else '' }}>ซ่อน</option>
+      </select>
+    </label>
+    <button class="btn full" type="submit">บันทึก</button>
+  </form>
+</div>
+{% endblock %}

@@ -1,0 +1,8 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="success-box">
+  <h1>โหวตสำเร็จ</h1>
+  <p>ขอบคุณสำหรับการโหวตให้ <strong>{{ candidate.name }}</strong></p>
+  <a class="btn" href="{{ url_for('public_vote', slug=topic.slug) }}">กลับหน้าหัวข้อโหวต</a>
+</div>
+{% endblock %}

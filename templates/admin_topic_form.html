@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="form-card wide">
+  <h1>{{ 'แก้ไขหัวข้อโหวต' if topic else 'สร้างหัวข้อโหวต' }}</h1>
+  <form method="post">
+    <label>ชื่อหัวข้อโหวต <input name="title" required value="{{ topic.title if topic else '' }}" placeholder="เช่น โหวตคณะหมอลำประจำปี 2569"></label>
+    <label>ประเภท <input name="category" value="{{ topic.category if topic else 'คณะหมอลำ' }}" placeholder="คณะหมอลำ / โครงการ / บุคคล / ทั่วไป"></label>
+    <label>รายละเอียด <textarea name="description" rows="4" placeholder="คำอธิบายสำหรับผู้โหวต">{{ topic.description if topic else '' }}</textarea></label>
+    <div class="two-cols">
+      <label>วันเวลาเริ่ม <input name="start_at" type="datetime-local" value="{{ topic.start_at.strftime('%Y-%m-%dT%H:%M') if topic and topic.start_at else '' }}"></label>
+      <label>วันเวลาปิด <input name="end_at" type="datetime-local" value="{{ topic.end_at.strftime('%Y-%m-%dT%H:%M') if topic and topic.end_at else '' }}"></label>
+    </div>
+    <label>สถานะ
+      <select name="status">
+        {% set s = topic.status if topic else 'draft' %}
+        <option value="draft" {{ 'selected' if s=='draft' else '' }}>ร่าง</option>
+        <option value="open" {{ 'selected' if s=='open' else '' }}>เปิดโหวต</option>
+        <option value="closed" {{ 'selected' if s=='closed' else '' }}>ปิดโหวต</option>
+      </select>
+    </label>
+    <label class="check"><input type="checkbox" name="show_results_public" {{ 'checked' if topic and topic.show_results_public else '' }}> แสดงคะแนนให้ประชาชนเห็น</label>
+    <button class="btn full" type="submit">บันทึก</button>
+  </form>
+</div>
+{% endblock %}
